@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космос | Исследуйте Вселенную</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0e17;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 10px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 5px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 10px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+        
+        /* Навигация */
+        header {
+            background-color: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4fc3f7;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(25, 118, 210, 0.4) 0, transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+            animation: pulse 4s infinite;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4fc3f7;
+            color: #0a0e17;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(79, 195, 247, 0.3);
+        }
+        
+        /* Секции контента */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            color: #4fc3f7;
+        }
+        
+        /* Планеты */
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .planet-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .planet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .planet-card h3 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* История космоса */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #4fc3f7;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #4fc3f7;
+            border-radius: 50%;
+            top: 15px;
+            right: -13px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -13px;
+        }
+        
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Футер */
+        footer {
+            background-color: rgba(10, 14, 23, 0.9);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: #ffffff;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #4fc3f7;
+        }
+        
+        /* Анимации */
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(79, 195, 247, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(79, 195, 247, 0.8); }
+            100% { text-shadow: 0 0 10px rgba(79, 195, 247, 0.5); }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Космос</a>
+            <ul class="nav-links">
+                <li><a href="#about">О космосе</a></li>
+                <li><a href="#planets">Планеты</a></li>
+                <li><a href="#history">История</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <h1>Исследуйте тайны Вселенной</h1>
+        <p>Откройте для себя удивительный мир космоса: от далеких галактик до загадочных черных дыр</p>
+        <a href="#about" class="btn">Начать探索</a>
+    </section>
+
+    <!-- О космосе -->
+    <section id="about">
+        <h2 class="section-title">О космосе</h2>
+        <p>Космос — это бескрайнее пространство, заполненное галактиками, звездами, планетами и другими небесными телами. Наблюдения за космосом ведутся с древнейших времен, но только в XX веке человечество смогло выйти за пределы Земли.</p>
+        <p>Современная наука считает, что возраст Вселенной составляет около 13,8 миллиардов лет, а ее размеры невозможно представить — наблюдаемая Вселенная простирается на более чем 90 миллиардов световых лет.</p>
+        <p>Космос полон загадок: темная материя, темная энергия, черные дыры и возможность существования жизни на других планетах — все это вопросы, на которые наука продолжает искать ответы.</p>
+    </section>
+
+    <!-- Планеты -->
+    <section id="planets">
+        <h2 class="section-title">Планеты Солнечной системы</h2>
+        <div class="planets-grid">
+            <div class="planet-card">
+                <h3>Меркурий</h3>
+                <p>Ближайшая к Солнцу планета, не имеющая атмосферы. Температура поверхности колеблется от -180°C до +430°C.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Венера</h3>
+                <p>Вторая планета от Солнца, известная своим парниковым эффектом. Атмосфера состоит в основном из углекислого газа.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Земля</h3>
+                <p>Третья планета от Солнца, единственная известная планета с жизнью. Имеет кислородную атмосферу и воду в жидком состоянии.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Марс</h3>
+                <p>Четвертая планета, известная как "Красная планета" из-за оксида железа на поверхности. Имеет два естественных спутника.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Юпитер</h3>
+                <p>Крупнейшая планета Солнечной системы, газовый гигант. Имеет заметное Большое Красное Пятно — гигантский шторм.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Сатурн</h3>
+                <p>Известен своими кольцами, состоящими из частичек льда и камня. Как и Юпитер, является газовым гигантом.</p>
+            </div>
+            <div class="planet-card">
+                <h3>Уран</h3>
+                <p>Планета-гигант, открытая в 1781 году. Особенность — ось вращения наклонена на 98 градусов, планета как бы "лежит на боку".</p>
+            </div>
+            <div class="planet-card">
+                <h3>Нептун</h3>
+                <p>Самая дальняя планета Солнечной системы, открытая в 1846 году. Имеет самый сильный ветер в Солнечной системе — до 2100 км/ч.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- История -->
+    <section id="history">
+        <h2 class="section-title">История освоения космоса</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>1957</h3>
+                <p>Запуск первого искусственного спутника Земли — Спутник-1 (СССР)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>1961</h3>
+                <p>Первый полет человека в космос — Юрий Гагарин (СССР)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>1969</h3>
+                <p>Первая высадка человека на Луну — Нил Армстронг (США)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>1971</h3>
+                <p>Запуск первой орбитальной станции — Салют-1 (СССР)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>1990</h3>
+                <p>Запуск космического телескопа Хаббл (США)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>1998</h3>
+                <p>Начало строительства Международной космической станции (МКС)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2012</h3>
+                <p>Посадка марсохода Curiosity на Марс (NASA)</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2021</h3>
+                <p>Запуск космического телескопа Джеймс Уэбб (NASA, ESA, CSA)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+        <h2 class="section-title">Космическая галерея</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Туманность">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Звездное небо">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Млечный путь">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Галактика">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Солнце">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Луна">
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-content">
+            <h3>Космос — последний рубеж</h3>
+            <p>Исследуйте, мечтайте, открывайте</p>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </div>
+            <p>&copy; 2025 Космический сайт. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
